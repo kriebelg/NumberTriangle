@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.ArrayList;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -88,8 +89,19 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        // TODO implement this method
-        return -1;
+        if (path.isEmpty())
+                return root;
+
+        else {
+            char p = path.charAt(0);
+            if (p == 'l' && left != null) {
+                return left.retrieve(path.substring(1));
+            }
+            else if (p == 'r' && right != null){
+                return right.retrieve(path.substring(1));
+                }
+            return root;
+        }
     }
 
     /** Read in the NumberTriangle structure from a file.
@@ -110,19 +122,32 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
         NumberTriangle top = null;
+        NumberTriangle[] prev = null;
 
         String line = br.readLine();
         while (line != null) {
+            String[] numbers = line.split(" ");
+            NumberTriangle[] curr = new NumberTriangle[numbers.length];
+            for (int i = 0; i < numbers.length; i++) {
+                curr[i] = new NumberTriangle(Integer.parseInt(numbers[i]));
+            }
+            if (prev != null) {
+                for (int i = 0; i < prev.length; i++) {
+                    prev[i].setLeft(curr[i]);
+                    prev[i].setRight(curr[i+1]);
+                }
+            }
+            else {
+                top = curr[0];
+            }
+            prev = curr;
 
             // remove when done; this line is included so running starter code prints the contents of the file
-            System.out.println(line);
 
-            // TODO process the line
 
             //read the next line
             line = br.readLine();
