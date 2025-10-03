@@ -91,7 +91,6 @@ public class NumberTriangle {
     public int retrieve(String path) {
         if (path.isEmpty())
                 return root;
-
         else {
             char p = path.charAt(0);
             if (p == 'l' && left != null) {
